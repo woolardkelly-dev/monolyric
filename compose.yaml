@@ -1,0 +1,11 @@
+services:
+  monolyric:
+    build: .
+    container_name: monolyric
+    ports:
+      - "127.0.0.1:7861:7860"
+    volumes:
+      - ./models:/models
+      - ./output:/out
+      - ./voices:/voices
+    restart: unless-stopped

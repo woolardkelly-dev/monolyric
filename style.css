@@ -1,0 +1,114 @@
+@font-face{font-family:Geist;font-weight:100 900;src:url(/gradio_api/file=/app/assets/geist-latin-wght.woff2) format("woff2")}
+html,body{background:#e6e7ea!important;color-scheme:light}
+.gradio-container{
+  --bg:#e6e7ea;--card:#fff;--field:#f3f4f5;--line:#d5d7dc;--ink:#141414;--dim:#565a61;--hot:#ff5a1f;
+  --font:Geist,"Helvetica Neue",Arial,sans-serif;--font-mono:var(--font);
+  --body-background-fill:var(--bg);--background-fill-primary:var(--card);--background-fill-secondary:var(--field);
+  --body-text-color:var(--ink);--body-text-color-subdued:var(--dim);
+  --block-background-fill:transparent;--block-border-width:0px;--block-shadow:none;--block-padding:0px;--block-radius:14px;
+  --block-label-background-fill:transparent;--block-label-text-color:var(--ink);--block-label-border-width:0px;--block-label-shadow:none;--block-label-padding:0px;
+  --block-title-text-color:var(--ink);--block-title-text-size:16px;--block-title-text-weight:600;--block-info-text-color:var(--dim);--block-info-text-size:15px;
+  --border-color-primary:var(--line);--border-color-accent:var(--ink);
+  --input-background-fill:var(--field);--input-background-fill-focus:#fff;--input-border-color:transparent;--input-border-color-focus:var(--ink);
+  --input-placeholder-color:#6a6e75;--input-shadow:none;--input-shadow-focus:none;--input-radius:12px;
+  --button-primary-background-fill:var(--ink);--button-primary-background-fill-hover:#333;--button-primary-text-color:#fff;--button-primary-border-color:var(--ink);
+  --button-secondary-background-fill:var(--field);--button-secondary-background-fill-hover:var(--line);--button-secondary-text-color:var(--ink);
+  --checkbox-background-color:#fff;--checkbox-border-color:#8b9098;--checkbox-background-color-selected:var(--ink);--checkbox-border-color-selected:var(--ink);--checkbox-border-color-focus:var(--ink);
+  --slider-color:var(--hot);--color-accent:var(--ink);--color-accent-soft:#ffe3d8;--loader-color:var(--hot);--primary-600:var(--hot);
+  --neutral-200:#dcdee2;--layout-gap:0px;--form-gap-width:0px;
+  max-width:none!important;padding:0!important;background:var(--bg)!important;color:var(--ink)!important;font-family:var(--font)!important}
+.gradio-container main,.gradio-container .wrap.app,.gradio-container .fillable{max-width:none!important;margin:0!important;padding:0!important}
+.gradio-container :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.gradio-container h2{margin:0;color:var(--ink);font-size:23px;font-weight:650;line-height:1.1;letter-spacing:-.025em}
+
+#bar header{display:flex;align-items:center;gap:12px;padding:20px clamp(14px,2.4vw,40px)}
+#bar h1{margin:0;color:var(--ink);font-size:27px;font-weight:650;letter-spacing:-.045em}
+
+#desk{gap:18px;align-items:stretch;padding-inline:clamp(14px,2.4vw,40px)}
+#side,#main{gap:18px}
+#side{flex:0 0 clamp(330px,29vw,430px)!important}
+.card{gap:18px;padding:24px;border-radius:24px;background:var(--card);flex-grow:0}
+#side .card:last-child{flex-grow:1}
+.card .form{gap:20px;border:0;background:none;box-shadow:none}
+.card input:not([type=range]){font-size:16px}
+.line{gap:8px!important;align-items:stretch}
+.line input{height:46px}
+.gradio-container button.lg{min-height:46px;border:0;border-radius:999px;font-size:16px;font-weight:550}
+
+/* the script */
+#stage{flex:1 1 auto;justify-content:space-between;gap:24px;padding:clamp(22px,2.6vw,40px);border-radius:24px;background:var(--hot)}
+#stage .form{border:0;background:none;box-shadow:none}
+#script textarea{max-height:52vh!important;overflow-y:auto!important;margin-top:10px;padding:0;border:0;background:none;color:var(--ink);font-size:clamp(30px,3.9vw,60px);font-weight:600;line-height:1.08;letter-spacing:-.045em;caret-color:#fff}
+#script textarea::placeholder{color:#7a2607}
+#script textarea:focus-visible{outline:none}
+#go{gap:10px;align-items:center}
+#note{flex:1 1 200px}
+#note p{margin:0;color:var(--ink);font-size:17px;font-weight:500}
+#go button{min-height:56px;font-size:18px}
+#go button.secondary{background:rgba(255,255,255,.35)}#go button.secondary:hover{background:rgba(255,255,255,.6)}
+
+/* recording, with upload as the second choice */
+#nomic{display:none}
+#nomic p{margin:0;padding:12px 14px;border-radius:12px;background:#ffe3d8;color:var(--ink);font-size:15px;line-height:1.45}#nomic a{color:var(--ink);font-weight:600;text-decoration:underline}
+#sample .source-selection{gap:4px;width:100%;height:auto;margin-top:14px;padding:4px;border:0;border-radius:999px;background:var(--field)}
+#sample .source-selection button{display:flex;flex:1;align-items:center;justify-content:center;gap:8px;width:auto;height:38px;border-radius:999px;color:var(--dim);font-size:15px;font-weight:550}
+#sample .source-selection button.selected{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+#sample .source-selection svg{width:18px;height:18px}
+#sample .source-selection [aria-label="Record audio"]{order:-1}
+#sample .source-selection [aria-label="Record audio"]::after{content:"Record"}
+#sample .source-selection [aria-label="Upload file"]::after{content:"Upload"}
+#sample .record-button{min-height:52px;padding:0 24px;border:0;border-radius:999px;background:var(--hot);color:var(--ink);font-size:18px;font-weight:600}
+#sample .record-button::before{background:var(--ink)}
+
+.gradio-container button.quiet{align-self:flex-start;flex:none;width:auto;min-height:36px;padding:0;background:none;color:var(--dim);font-size:15px;font-weight:500}
+.gradio-container button.quiet:hover{color:#c4260f;text-decoration:underline}
+
+/* clips */
+#clips{position:relative;gap:0;width:auto;margin:18px clamp(14px,2.4vw,40px) 40px;padding:24px;border-radius:24px;background:var(--card)}
+#clips h2{margin-bottom:12px}
+#clips p{margin:0;color:var(--dim);font-size:16px}
+#many{position:absolute;top:18px;right:24px}
+.cliprow{align-items:center;gap:18px!important;padding:12px 0;border-top:1px solid var(--line)}
+.clip{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px) 130px auto;align-items:center;gap:10px 24px}
+#clips .clip p{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;color:var(--ink);font-size:17px}
+.clip audio{width:100%;height:42px}
+.clip span{color:var(--dim);font-size:15px}
+.clip a{color:var(--ink);font-size:15px;font-weight:600;text-decoration:underline}
+.tick{flex:none!important;width:auto!important}
+.tick input{width:22px;height:22px;border-radius:7px}
+.tick span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.gradio-container audio{max-width:100%}
+
+@media(max-width:860px){
+  #desk{flex-direction:column}#side{flex:none!important;width:100%}
+  #script textarea{font-size:32px}
+  #go button{flex:1 1 auto!important}#note{flex-basis:100%}
+  .card,#clips{padding:20px}#many{top:14px;right:20px}
+  .clip{grid-template-columns:minmax(0,1fr) auto}.clip p,.clip audio{grid-column:1/-1}
+  .cliprow{gap:12px!important}
+}
+
+/* corrections to Gradio's own sizes */
+#many{top:-40px!important;right:0!important}
+#latest{flex:0 0 auto!important;min-height:120px}
+#latest .block{flex-grow:0}
+.card label.float,.card .block>label{font-size:16px;font-weight:600}
+.card label.float svg,.card label.float span{display:none}
+.card .icon-button-wrapper{border:0;background:none}
+.gradio-container button.lg{white-space:nowrap}
+#sample .record-button{width:auto!important;height:auto!important;white-space:nowrap}
+#sample .stop-button,#sample .stop-button-paused{width:auto!important;height:auto!important;min-height:46px;padding:0 20px;border:2px solid var(--hot);border-radius:999px;color:var(--ink);font-size:17px;font-weight:600}
+#sample .source-selection button{margin:0;padding:0}
+.card input[type=number]{height:32px!important;border-radius:9px;text-align:center}
+.card input[type=range]::-webkit-slider-thumb{border:0;background:var(--ink);box-shadow:none}
+.card input[type=range]::-moz-range-thumb{border:0;background:var(--ink);box-shadow:none}
+.tick input{border:2px solid #7d828a!important;box-shadow:none!important}
+.tick input:checked{border-color:var(--ink)!important}
+.cliprow button.quiet{align-self:center!important}
+.tick,.tick *{overflow:visible!important}.tick{border-radius:0!important}.tick span{overflow:hidden!important}
+.card .tab-like-container,.card .tab-like-container *{height:auto}
+.card .tab-like-container{overflow:visible;border:0}.card .block:has(input[type=range]){overflow:visible!important}
+#nomic a{margin:0;padding:0}
+.gradio-container{--neutral-400:#565a61}
+#sample .controls,#latest .controls{color:var(--ink)}
+.card .form{overflow:visible!important}
